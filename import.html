@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CodePath</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 45px;
+}
+
+.card {
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px #ddd;
+    margin:15px 0;
+}
+
+button {
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover {
+    background:#1d4ed8;
+}
+
+.languages {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+textarea {
+    width:100%;
+    height:200px;
+    font-size:16px;
+    padding:10px;
+}
+
+.hidden {
+    display:none;
+}
+
+.hint {
+    background:#fff7cc;
+    padding:10px;
+    border-radius:10px;
+}
+
+.pro {
+    border:3px solid gold;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<!-- HOME PAGE -->
+
+<div id="home">
+
+<h1>💻 CodePath</h1>
+
+<h2>
+Learn to code, one lesson at a time.
+</h2>
+
+<p>
+Learn Python, JavaScript, Java, and C++ with lessons,
+examples, and challenges.
+</p>
+
+
+<div class="card">
+
+<h3>📊 Stats</h3>
+
+<p>
+Lessons: <b>8</b>
+</p>
+
+<p>
+Languages: <b>4</b>
+</p>
+
+<p>
+Feature: <b>Code Playground</b>
+</p>
+
+</div>
+
+
+
+<h2>
+Choose a Language
+</h2>
+
+
+<div class="languages">
+
+
+<div class="card">
+
+<h3>🐍 Python</h3>
+
+<button onclick="openLesson('python')">
+Start
+</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>🟨 JavaScript</h3>
+
+<button onclick="openLesson('javascript')">
+Start
+</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>☕ Java</h3>
+
+<button onclick="openLesson('java')">
+Start
+</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>⚙️ C++</h3>
+
+<button onclick="openLesson('cpp')">
+Start
+</button>
+
+</div>
+
+
+</div>
+
+
+<br>
+
+<button onclick="upgrade()">
+👑 Upgrade Pro
+</button>
+
+
+</div>
+
+
+
+
+
+
+<!-- LESSON PAGE -->
+
+
+<div id="lesson" class="hidden">
+
+
+<button onclick="home()">
+← Home
+</button>
+
+
+<div class="card">
+
+<h1 id="lessonTitle"></h1>
+
+<p id="description"></p>
+
+<h3>
+📖 Explanation
+</h3>
+
+<p id="explanation"></p>
+
+
+<h3>
+💻 Code Editor
+</h3>
+
+
+<textarea id="code"></textarea>
+
+
+<br><br>
+
+<button onclick="runCode()">
+▶ Run Code
+</button>
+
+
+<pre id="output"></pre>
+
+
+
+<h3>
+🎯 Challenge
+</h3>
+
+<p id="challenge"></p>
+
+
+<button onclick="showHint()">
+💡 Show Hint
+</button>
+
+
+<p class="hint hidden" id="hint"></p>
+
+
+<br><br>
+
+
+<button onclick="completeLesson()">
+✅ Complete Lesson
+</button>
+
+
+<p id="complete"></p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- PRO PAGE -->
+
+
+<div id="upgrade" class="hidden">
+
+
+<button onclick="home()">
+← Home
+</button>
+
+
+<div class="card pro">
+
+
+<h1>
+👑 CodePath Pro
+</h1>
+
+
+<h2>
+$9/month
+</h2>
+
+
+<p>
+✅ All lessons
+</p>
+
+<p>
+✅ Python, JavaScript, Java, C++
+</p>
+
+<p>
+✅ AI Error Translator
+</p>
+
+<p>
+✅ Unlimited Challenges
+</p>
+
+
+<button onclick="subscribe()">
+Subscribe
+</button>
+
+
+<p id="proMessage"></p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+let currentLanguage="";
+
+
+let lessons={
+
+
+python:[
+
+{
+title:"Printing Text",
+
+description:"Learn how to display text.",
+
+explanation:
+"print() displays information on the screen.",
+
+code:
+'print("Hello World")',
+
+challenge:
+"Print your name.",
+
+hint:
+'print("Lucas")'
+
+}
+
+],
+
+
+
+javascript:[
+
+{
+
+title:"Console Output",
+
+description:"Learn how to print text.",
+
+explanation:
+"console.log() prints messages.",
+
+code:
+'console.log("Hello World");',
+
+challenge:
+"Print your name.",
+
+hint:
+'console.log("Lucas");'
+
+}
+
+],
+
+
+
+java:[
+
+{
+
+title:"Printing Text",
+
+description:
+"Learn Java output.",
+
+explanation:
+"System.out.println prints text.",
+
+code:
+'System.out.println("Hello World");',
+
+challenge:
+"Print your name.",
+
+hint:
+'System.out.println("Lucas");'
+
+}
+
+],
+
+
+
+cpp:[
+
+{
+
+title:"Printing Text",
+
+description:
+"Learn C++ output.",
+
+explanation:
+"cout prints information.",
+
+code:
+'cout << "Hello World";',
+
+challenge:
+"Print your name.",
+
+hint:
+'cout << "Lucas";'
+
+}
+
+]
+
+};
+
+
+
+
+
+function hideAll(){
+
+document.getElementById("home").classList.add("hidden");
+
+document.getElementById("lesson").classList.add("hidden");
+
+document.getElementById("upgrade").classList.add("hidden");
+
+}
+
+
+
+
+function home(){
+
+hideAll();
+
+document.getElementById("home")
+.classList.remove("hidden");
+
+}
+
+
+
+
+function openLesson(language){
+
+currentLanguage=language;
+
+let lesson=lessons[language][0];
+
+
+hideAll();
+
+document.getElementById("lesson")
+.classList.remove("hidden");
+
+
+document.getElementById("lessonTitle")
+.innerHTML=lesson.title;
+
+
+document.getElementById("description")
+.innerHTML=lesson.description;
+
+
+document.getElementById("explanation")
+.innerHTML=lesson.explanation;
+
+
+document.getElementById("code")
+.value=lesson.code;
+
+
+document.getElementById("challenge")
+.innerHTML=lesson.challenge;
+
+
+window.hintText=lesson.hint;
+
+}
+
+
+
+
+function runCode(){
+
+let code=
+document.getElementById("code").value;
+
+
+let output=
+document.getElementById("output");
+
+
+if(currentLanguage=="python"){
+
+try{
+
+let result=eval(code.replace("print(","").replace(")",""));
+
+output.innerHTML=result;
+
+}
+
+catch(e){
+
+output.innerHTML=e;
+
+}
+
+}
+
+else{
+
+output.innerHTML=
+"Only Python runs in browser right now.";
+
+}
+
+
+}
+
+
+
+
+function showHint(){
+
+let h=document.getElementById("hint");
+
+h.classList.remove("hidden");
+
+h.innerHTML=window.hintText;
+
+}
+
+
+
+
+function completeLesson(){
+
+document.getElementById("complete")
+.innerHTML=
+"✅ Lesson Completed!";
+
+}
+
+
+
+function upgrade(){
+
+hideAll();
+
+document.getElementById("upgrade")
+.classList.remove("hidden");
+
+}
+
+
+
+function subscribe(){
+
+document.getElementById("proMessage")
+.innerHTML=
+"🎉 Welcome to CodePath Pro!";
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
