@@ -1,176 +1,153 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CodePath</title>
 
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f5f7fb;
-    margin: 0;
-    padding: 30px;
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f7fb;
+    margin:0;
+    padding:30px;
 }
 
-.container {
-    max-width: 1000px;
-    margin: auto;
+.container{
+    max-width:1000px;
+    margin:auto;
 }
 
-h1 {
-    font-size: 45px;
-}
-
-.card {
+.card{
     background:white;
     padding:20px;
     border-radius:15px;
-    box-shadow:0 4px 10px #ddd;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
     margin:15px 0;
 }
 
-button {
+.languages{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+button{
     background:#2563eb;
     color:white;
     border:none;
     padding:12px 20px;
     border-radius:8px;
     cursor:pointer;
+    margin:5px;
 }
 
-button:hover {
+button:hover{
     background:#1d4ed8;
 }
 
-.languages {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-}
-
-textarea {
+textarea{
     width:100%;
-    height:200px;
+    height:220px;
     font-size:16px;
     padding:10px;
+    border-radius:8px;
 }
 
-.hidden {
+.hidden{
     display:none;
 }
 
-.hint {
+.hint{
     background:#fff7cc;
-    padding:10px;
+    padding:12px;
     border-radius:10px;
+    margin-top:10px;
 }
 
-.pro {
+.pro{
     border:3px solid gold;
 }
 
+/* Progress Bar */
+
+.progress-container{
+    width:100%;
+    height:25px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:10px;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:#2563eb;
+    transition:0.5s;
+}
 </style>
-
 </head>
-
 
 <body>
 
 <div class="container">
 
-
 <!-- HOME PAGE -->
-
 <div id="home">
 
 <h1>💻 CodePath</h1>
 
-<h2>
-Learn to code, one lesson at a time.
-</h2>
+<h2>Learn to code, one lesson at a time.</h2>
 
 <p>
-Learn Python, JavaScript, Java, and C++ with lessons,
-examples, and challenges.
+Learn Python, JavaScript, Java, and C++
+with lessons, challenges, and examples.
 </p>
-
 
 <div class="card">
 
 <h3>📊 Stats</h3>
 
-<p>
-Lessons: <b>8</b>
-</p>
+<p>Languages: <b>4</b></p>
 
-<p>
-Languages: <b>4</b>
-</p>
-
-<p>
-Feature: <b>Code Playground</b>
-</p>
+<p>Feature: <b>Code Playground</b></p>
 
 </div>
 
-
-
-<h2>
-Choose a Language
-</h2>
-
+<h2>Choose a Language</h2>
 
 <div class="languages">
 
-
 <div class="card">
-
 <h3>🐍 Python</h3>
-
 <button onclick="openLesson('python')">
 Start
 </button>
-
 </div>
 
-
-
 <div class="card">
-
 <h3>🟨 JavaScript</h3>
-
 <button onclick="openLesson('javascript')">
 Start
 </button>
-
 </div>
 
-
-
 <div class="card">
-
 <h3>☕ Java</h3>
-
 <button onclick="openLesson('java')">
 Start
 </button>
-
 </div>
 
-
-
 <div class="card">
-
 <h3>⚙️ C++</h3>
-
 <button onclick="openLesson('cpp')">
 Start
 </button>
-
 </div>
 
-
 </div>
-
 
 <br>
 
@@ -178,24 +155,16 @@ Start
 👑 Upgrade Pro
 </button>
 
-
 </div>
 
 
 
-
-
-
 <!-- LESSON PAGE -->
-
-
 <div id="lesson" class="hidden">
-
 
 <button onclick="home()">
 ← Home
 </button>
-
 
 <div class="card">
 
@@ -203,20 +172,22 @@ Start
 
 <p id="description"></p>
 
-<h3>
-📖 Explanation
-</h3>
+<h3>📈 Progress</h3>
+
+<div class="progress-container">
+<div class="progress-bar"
+     id="progressBar"></div>
+</div>
+
+<p id="progressText"></p>
+
+<h3>📖 Explanation</h3>
 
 <p id="explanation"></p>
 
-
-<h3>
-💻 Code Editor
-</h3>
-
+<h3>💻 Code Editor</h3>
 
 <textarea id="code"></textarea>
-
 
 <br><br>
 
@@ -224,216 +195,163 @@ Start
 ▶ Run Code
 </button>
 
-
 <pre id="output"></pre>
 
-
-
-<h3>
-🎯 Challenge
-</h3>
+<h3>🎯 Challenge</h3>
 
 <p id="challenge"></p>
-
 
 <button onclick="showHint()">
 💡 Show Hint
 </button>
 
+<p class="hint hidden"
+   id="hint"></p>
 
-<p class="hint hidden" id="hint"></p>
-
-
-<br><br>
-
+<br>
 
 <button onclick="completeLesson()">
 ✅ Complete Lesson
 </button>
 
-
 <p id="complete"></p>
 
+<button onclick="previousLesson()">
+← Previous
+</button>
+
+<button onclick="nextLesson()">
+Next →
+</button>
 
 </div>
 
-
 </div>
-
-
 
 
 
 <!-- PRO PAGE -->
 
-
-<div id="upgrade" class="hidden">
-
+<div id="upgrade"
+     class="hidden">
 
 <button onclick="home()">
 ← Home
 </button>
 
-
 <div class="card pro">
 
+<h1>👑 CodePath Pro</h1>
 
-<h1>
-👑 CodePath Pro
-</h1>
+<h2>$9/month</h2>
 
-
-<h2>
-$9/month
-</h2>
-
-
-<p>
-✅ All lessons
-</p>
-
-<p>
-✅ Python, JavaScript, Java, C++
-</p>
-
-<p>
-✅ AI Error Translator
-</p>
-
-<p>
-✅ Unlimited Challenges
-</p>
-
+<p>✅ All lessons</p>
+<p>✅ Python, JavaScript, Java, C++</p>
+<p>✅ AI Error Translator</p>
+<p>✅ Unlimited Challenges</p>
 
 <button onclick="subscribe()">
 Subscribe
 </button>
 
-
 <p id="proMessage"></p>
 
+</div>
 
 </div>
 
-
 </div>
-
-
-</div>
-
-
-
 
 
 
 <script>
 
+let currentLanguage = "";
+let currentLesson = 0;
 
-let currentLanguage="";
 
+/* LESSON DATA */
 
-let lessons={
-
+let lessons = {
 
 python:[
 
 {
 title:"Printing Text",
-
 description:"Learn how to display text.",
+explanation:"print() displays information.",
+code:'print("Hello World")',
+challenge:"Print your name.",
+hint:'print("Lucas")'
+},
 
-explanation:
-"print() displays information on the screen.",
+{
+title:"Variables",
+description:"Learn variables.",
+explanation:"Variables store information.",
+code:'name = "Lucas"\nprint(name)',
+challenge:"Create an age variable.",
+hint:'age = 13'
+},
 
-code:
-'print("Hello World")',
-
-challenge:
-"Print your name.",
-
-hint:
-'print("Lucas")'
-
+{
+title:"Loops",
+description:"Repeat code.",
+explanation:"Loops repeat instructions.",
+code:'for i in range(5):\n    print(i)',
+challenge:"Print 1-10.",
+hint:'range(1,11)'
 }
 
 ],
-
 
 
 javascript:[
 
 {
-
 title:"Console Output",
+description:"Learn JavaScript output.",
+explanation:"console.log() prints text.",
+code:'console.log("Hello World");',
+challenge:"Print your name.",
+hint:'console.log("Lucas");'
+},
 
-description:"Learn how to print text.",
-
-explanation:
-"console.log() prints messages.",
-
-code:
-'console.log("Hello World");',
-
-challenge:
-"Print your name.",
-
-hint:
-'console.log("Lucas");'
-
+{
+title:"Variables",
+description:"Learn variables.",
+explanation:"let creates variables.",
+code:'let age = 13;',
+challenge:"Create a name variable.",
+hint:'let name = "Lucas";'
 }
 
 ],
-
 
 
 java:[
 
 {
-
 title:"Printing Text",
-
-description:
-"Learn Java output.",
-
-explanation:
-"System.out.println prints text.",
-
-code:
-'System.out.println("Hello World");',
-
-challenge:
-"Print your name.",
-
-hint:
-'System.out.println("Lucas");'
-
+description:"Learn Java output.",
+explanation:"System.out.println prints text.",
+code:'System.out.println("Hello World");',
+challenge:"Print your name.",
+hint:'System.out.println("Lucas");'
 }
 
 ],
 
 
-
 cpp:[
 
 {
-
 title:"Printing Text",
-
-description:
-"Learn C++ output.",
-
-explanation:
-"cout prints information.",
-
-code:
-'cout << "Hello World";',
-
-challenge:
-"Print your name.",
-
-hint:
-'cout << "Lucas";'
-
+description:"Learn C++ output.",
+explanation:"cout prints text.",
+code:'cout << "Hello World";',
+challenge:"Print your name.",
+hint:'cout << "Lucas";'
 }
 
 ]
@@ -442,132 +360,227 @@ hint:
 
 
 
-
-
 function hideAll(){
 
-document.getElementById("home").classList.add("hidden");
+document.getElementById(
+"home").classList.add("hidden");
 
-document.getElementById("lesson").classList.add("hidden");
+document.getElementById(
+"lesson").classList.add("hidden");
 
-document.getElementById("upgrade").classList.add("hidden");
+document.getElementById(
+"upgrade").classList.add("hidden");
 
 }
-
-
 
 
 function home(){
 
 hideAll();
 
-document.getElementById("home")
-.classList.remove("hidden");
+document.getElementById(
+"home").classList.remove("hidden");
 
 }
-
 
 
 
 function openLesson(language){
 
-currentLanguage=language;
+currentLanguage = language;
 
-let lesson=lessons[language][0];
-
+currentLesson =
+Number(
+localStorage.getItem(language)
+) || 0;
 
 hideAll();
 
-document.getElementById("lesson")
-.classList.remove("hidden");
+document.getElementById(
+"lesson"
+).classList.remove(
+"hidden"
+);
+
+loadLesson();
+}
 
 
-document.getElementById("lessonTitle")
-.innerHTML=lesson.title;
+
+function loadLesson(){
+
+let lesson =
+lessons[currentLanguage]
+[currentLesson];
+
+document.getElementById(
+"lessonTitle"
+).innerHTML =
+lesson.title;
+
+document.getElementById(
+"description"
+).innerHTML =
+lesson.description;
+
+document.getElementById(
+"explanation"
+).innerHTML =
+lesson.explanation;
+
+document.getElementById(
+"code"
+).value =
+lesson.code;
+
+document.getElementById(
+"challenge"
+).innerHTML =
+lesson.challenge;
+
+window.hintText =
+lesson.hint;
+
+document.getElementById(
+"hint"
+).classList.add(
+"hidden"
+);
+
+document.getElementById(
+"complete"
+).innerHTML = "";
+
+updateProgress();
+}
 
 
-document.getElementById("description")
-.innerHTML=lesson.description;
+
+function updateProgress(){
+
+let total =
+lessons[currentLanguage].length;
+
+let percent =
+((currentLesson + 1)
+/ total) * 100;
+
+document.getElementById(
+"progressBar"
+).style.width =
+percent + "%";
+
+document.getElementById(
+"progressText"
+).innerHTML =
+"Lesson "
++ (currentLesson + 1)
++ " of "
++ total
++ " ("
++ Math.round(percent)
++ "%)";
+}
 
 
-document.getElementById("explanation")
-.innerHTML=lesson.explanation;
 
+function nextLesson(){
 
-document.getElementById("code")
-.value=lesson.code;
+if(
+currentLesson <
+lessons[currentLanguage]
+.length - 1
+){
 
+currentLesson++;
 
-document.getElementById("challenge")
-.innerHTML=lesson.challenge;
+localStorage.setItem(
+currentLanguage,
+currentLesson
+);
 
-
-window.hintText=lesson.hint;
+loadLesson();
+}
 
 }
 
+
+
+function previousLesson(){
+
+if(currentLesson > 0){
+
+currentLesson--;
+
+loadLesson();
+
+}
+
+}
 
 
 
 function runCode(){
 
-let code=
-document.getElementById("code").value;
+let code =
+document.getElementById(
+"code"
+).value;
 
+let output =
+document.getElementById(
+"output"
+);
 
-let output=
-document.getElementById("output");
+if(
+currentLanguage === "python"
+){
 
-
-if(currentLanguage=="python"){
-
-try{
-
-let result=eval(code.replace("print(","").replace(")",""));
-
-output.innerHTML=result;
-
-}
-
-catch(e){
-
-output.innerHTML=e;
+output.innerHTML =
+"Python execution requires a backend.\n\nCode:\n"
++ code;
 
 }
-
-}
-
 else{
 
-output.innerHTML=
-"Only Python runs in browser right now.";
+output.innerHTML =
+"This language cannot run directly in HTML yet.";
 
 }
 
-
 }
-
 
 
 
 function showHint(){
 
-let h=document.getElementById("hint");
+let h =
+document.getElementById(
+"hint"
+);
 
-h.classList.remove("hidden");
+h.classList.remove(
+"hidden"
+);
 
-h.innerHTML=window.hintText;
+h.innerHTML =
+window.hintText;
 
 }
 
 
 
-
 function completeLesson(){
 
-document.getElementById("complete")
-.innerHTML=
+document.getElementById(
+"complete"
+).innerHTML =
 "✅ Lesson Completed!";
+
+localStorage.setItem(
+currentLanguage,
+currentLesson
+);
 
 }
 
@@ -577,8 +590,11 @@ function upgrade(){
 
 hideAll();
 
-document.getElementById("upgrade")
-.classList.remove("hidden");
+document.getElementById(
+"upgrade"
+).classList.remove(
+"hidden"
+);
 
 }
 
@@ -586,16 +602,14 @@ document.getElementById("upgrade")
 
 function subscribe(){
 
-document.getElementById("proMessage")
-.innerHTML=
+document.getElementById(
+"proMessage"
+).innerHTML =
 "🎉 Welcome to CodePath Pro!";
 
 }
 
-
-
 </script>
-
 
 </body>
 </html>
